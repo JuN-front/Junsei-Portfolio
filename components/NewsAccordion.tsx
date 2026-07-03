@@ -15,7 +15,6 @@ type Props = {
 };
 
 export default function NewsAccordion({ items }: Props) {
-  // 開いているアイテムの id を保持（複数同時オープン可）
   const [openIds, setOpenIds] = useState<Set<number>>(new Set());
 
   function toggle(id: number) {
@@ -28,16 +27,11 @@ export default function NewsAccordion({ items }: Props) {
 
   return (
     <ul
-      className="
-        flex flex-col gap-px
-        bg-border rounded-[10px] overflow-hidden
-        border border-border
-      "
+      className="flex flex-col gap-px bg-border rounded-[10px] overflow-hidden border border-border"
       role="list"
     >
       {items.map((item) => {
         const isOpen     = openIds.has(item.id);
-        // 説明がない場合はクリック不要にする
         const hasContent = Boolean(item.description);
 
         return (
@@ -49,16 +43,18 @@ export default function NewsAccordion({ items }: Props) {
               aria-expanded={isOpen}
               className={`
                 w-full flex items-center gap-4
-                px-5 py-[14px] text-left
+                px-5 py-4 text-left
                 transition-colors duration-150
                 ${hasContent ? "hover:bg-bg-subtle cursor-pointer" : "cursor-default"}
               `}
             >
-              <time className="font-mono text-[11px] text-text-muted whitespace-nowrap min-w-[72px]">
+              {/* 日付: secondary・12px に上げる */}
+              <time className="font-mono text-[12px] text-text-secondary whitespace-nowrap min-w-[80px]">
                 {item.date}
               </time>
 
-              <span className="text-[13px] text-text-secondary leading-snug flex-1">
+              {/* タイトル: primary・14px に上げる */}
+              <span className="text-[14px] text-text-primary leading-snug flex-1">
                 {item.title}
               </span>
 
@@ -68,12 +64,11 @@ export default function NewsAccordion({ items }: Props) {
                 </span>
               )}
 
-              {/* 開閉矢印（説明がある場合のみ表示） */}
               {hasContent && (
                 <span
                   className={`
                     block w-[7px] h-[7px] flex-shrink-0
-                    border-r border-b border-text-muted
+                    border-r border-b border-text-secondary
                     transition-transform duration-200
                     ${isOpen ? "-rotate-[135deg] mt-1" : "rotate-45 -mt-0.5"}
                   `}
@@ -82,7 +77,6 @@ export default function NewsAccordion({ items }: Props) {
               )}
             </button>
 
-            {/* アコーディオン本文 */}
             {hasContent && (
               <div
                 className={`
@@ -91,7 +85,8 @@ export default function NewsAccordion({ items }: Props) {
                 `}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-4 pl-[108px] text-[12px] text-text-muted leading-relaxed whitespace-pre-line">
+                  {/* 説明: secondary・13px */}
+                  <p className="px-5 pb-4 pl-[116px] text-[13px] text-text-secondary leading-relaxed whitespace-pre-line">
                     {item.description}
                   </p>
                 </div>

@@ -51,73 +51,51 @@ const CERTIFICATIONS: CertItem[] = [
 ];
 // ========================================================
 
-type TimelineItem = {
-  period: string;
-  org:    string;
-  role:   string;
-  desc?:  string;   // 任意：業務内容の補足
-};
-
-type SkillGroup = {
-  label: string;
-  tags:  string[];
-};
-
-type CertItem = {
-  year: string;
-  name: string;
-};
-
+type TimelineItem = { period: string; org: string; role: string; desc?: string };
+type SkillGroup   = { label: string; tags: string[] };
+type CertItem     = { year: string; name: string };
+ 
 export default function ResumePage() {
   return (
     <div className="max-w-2xl mx-auto px-6">
-
-      {/* ---- ページヘッダー ---- */}
+ 
       <header className="py-12 pb-8">
         <SectionHeading label="Career" />
         <h1 className="text-2xl font-semibold tracking-tight">Resume</h1>
       </header>
-
+ 
       <hr className="border-border" />
-
-      {/* ---- Experience（タイムライン） ---- */}
+ 
+      {/* ---- Experience ---- */}
       <section className="py-8" aria-labelledby="resume-experience">
-        <h2 id="resume-experience" className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent mb-5">
+        <h2 id="resume-experience" className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent mb-6">
           Experience
         </h2>
         <ol className="relative flex flex-col">
           {EXPERIENCE.map((item, i) => (
-            <li key={i} className="flex gap-4 pb-7 last:pb-0">
-              {/* 左: ドット + 縦線 */}
+            <li key={i} className="flex gap-4 pb-8 last:pb-0">
               <div className="flex flex-col items-center w-10 flex-shrink-0">
-                {/* ドット */}
-                <span
-                  className="
-                    w-2 h-2 mt-[5px] rounded-full flex-shrink-0
-                    bg-accent ring-2 ring-bg-primary ring-offset-0
-                    shadow-accent-sm
-                  "
-                  aria-hidden
-                />
-                {/* 縦線（最後のアイテムには出さない） */}
+                <span className="w-2 h-2 mt-[6px] rounded-full flex-shrink-0 bg-accent shadow-accent-sm" aria-hidden />
                 {i < EXPERIENCE.length - 1 && (
-                  <span className="flex-1 w-px bg-border mt-1" aria-hidden />
+                  <span className="flex-1 w-px bg-border mt-2" aria-hidden />
                 )}
               </div>
-
-              {/* 右: テキスト */}
-              <div className="flex-1 pb-0">
-                <p className="font-mono text-[11px] text-text-muted mb-1">
+              <div className="flex-1">
+                {/* 期間: やや明るく */}
+                <p className="font-mono text-[12px] text-text-secondary mb-1">
                   {item.period}
                 </p>
-                <p className="text-[14px] font-medium text-text-primary">
+                {/* 会社名: primary・少し大きく */}
+                <p className="text-[15px] font-semibold text-text-primary">
                   {item.org}
                 </p>
-                <p className="text-[12px] text-text-secondary mt-0.5">
+                {/* 役職: secondary → 13px に上げて読みやすく */}
+                <p className="text-[13px] text-text-secondary mt-1">
                   {item.role}
                 </p>
+                {/* 説明: muted → secondary に上げて読みやすく */}
                 {item.desc && (
-                  <p className="text-[12px] text-text-muted mt-2 leading-relaxed">
+                  <p className="text-[13px] text-text-secondary mt-2 leading-relaxed">
                     {item.desc}
                   </p>
                 )}
@@ -126,18 +104,19 @@ export default function ResumePage() {
           ))}
         </ol>
       </section>
-
+ 
       <hr className="border-border" />
-
+ 
       {/* ---- Skills ---- */}
       <section className="py-8" aria-labelledby="resume-skills">
-        <h2 id="resume-skills" className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent mb-5">
+        <h2 id="resume-skills" className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent mb-6">
           Skills
         </h2>
         <div className="flex flex-col gap-5">
           {SKILLS.map(({ label, tags }) => (
             <div key={label}>
-              <p className="font-mono text-[11px] text-text-muted tracking-[0.05em] mb-2">
+              {/* グループラベル: muted → secondary */}
+              <p className="font-mono text-[12px] text-text-secondary tracking-[0.05em] mb-2">
                 {label}
               </p>
               <ul className="flex flex-wrap gap-2" aria-label={`${label}のスキル`}>
@@ -145,8 +124,8 @@ export default function ResumePage() {
                   <li
                     key={tag}
                     className="
-                      text-[11px] text-text-secondary
-                      bg-bg-card border border-border-subtle
+                      text-[12px] text-text-primary
+                      bg-bg-subtle border border-border-subtle
                       rounded-md px-3 py-1
                     "
                   >
@@ -158,32 +137,28 @@ export default function ResumePage() {
           ))}
         </div>
       </section>
-
+ 
       <hr className="border-border" />
-
+ 
       {/* ---- Certifications ---- */}
       <section className="py-8 pb-16" aria-labelledby="resume-certs">
-        <h2 id="resume-certs" className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent mb-5">
+        <h2 id="resume-certs" className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent mb-6">
           Certifications
         </h2>
-        <ul
-          className="flex flex-col gap-px bg-border rounded-xl overflow-hidden border border-border"
-          role="list"
-        >
+        <ul className="flex flex-col gap-px bg-border rounded-xl overflow-hidden border border-border" role="list">
           {CERTIFICATIONS.map(({ year, name }) => (
-            <li
-              key={name}
-              className="flex items-center gap-4 bg-bg-card px-5 py-3"
-            >
-              <time className="font-mono text-[11px] text-text-muted min-w-[36px]">
+            <li key={name} className="flex items-center gap-4 bg-bg-card px-5 py-3.5">
+              {/* 年: secondary に上げる */}
+              <time className="font-mono text-[12px] text-text-secondary min-w-[40px]">
                 {year}
               </time>
-              <span className="text-[13px] text-text-secondary">{name}</span>
+              {/* 資格名: secondary → primary に */}
+              <span className="text-[14px] text-text-primary">{name}</span>
             </li>
           ))}
         </ul>
       </section>
-
+ 
     </div>
   );
 }
