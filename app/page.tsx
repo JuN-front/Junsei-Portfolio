@@ -56,7 +56,7 @@ return (
         </p>
         <div className="flex gap-3 mt-2">
           <SocialButton href={PROFILE.github}  icon={<FaGithub      size={14} />} label="GitHub" />
-          <SocialButton href={PROFILE.twitter} icon={<FaXTwitter    size={14} />} label="X"      />
+          <SocialButton href={PROFILE.instagram} icon={<FaInstagram   size={14} />} label="Instagram" />
           <SocialButton href={PROFILE.email}   icon={<MdOutlineMail size={15} />} label="Mail"   />
         </div>
         <div className="flex flex-col items-center gap-2 mt-6 text-text-muted select-none" aria-hidden>
