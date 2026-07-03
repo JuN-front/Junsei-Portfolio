@@ -32,7 +32,7 @@ export default async function HomePage() {
     .orderBy(desc(news.createdAt))
     .limit(3);
 
-  return (
+return (
     <>
       {/* ===================== HERO ===================== */}
       <section
@@ -56,7 +56,7 @@ export default async function HomePage() {
         </p>
         <div className="flex gap-3 mt-2">
           <SocialButton href={PROFILE.github}  icon={<FaGithub      size={14} />} label="GitHub" />
-          <SocialButton href={PROFILE.instagram} icon={<FaInstagram   size={14} />} label="Instagram" />
+          <SocialButton href={PROFILE.twitter} icon={<FaXTwitter    size={14} />} label="X"      />
           <SocialButton href={PROFILE.email}   icon={<MdOutlineMail size={15} />} label="Mail"   />
         </div>
         <div className="flex flex-col items-center gap-2 mt-6 text-text-muted select-none" aria-hidden>
@@ -64,19 +64,19 @@ export default async function HomePage() {
           <span className="block w-[14px] h-[14px] mt-1 border-r border-b border-text-muted rotate-45 animate-bounce" />
         </div>
       </section>
-
+ 
       <hr className="border-border mx-6" />
-
+ 
       {/* ===================== ABOUT サマリー ===================== */}
       <section className="max-w-5xl mx-auto px-6 py-16" aria-labelledby="home-about">
         <SectionHeading label="About" href="/about" />
-        <p id="home-about" className="text-text-secondary text-[14px] leading-[1.85] max-w-xl mx-auto text-center">
+        <p id="home-about" className="text-text-primary text-[16px] leading-[1.9] max-w-xl mx-auto text-center">
           {PROFILE.about}
         </p>
       </section>
-
+ 
       <hr className="border-border mx-6" />
-
+ 
       {/* ===================== NEWS サマリー ===================== */}
       <section className="max-w-5xl mx-auto px-6 py-16" aria-labelledby="home-news">
         <SectionHeading label="News" href="/news" />
@@ -90,7 +90,7 @@ export default async function HomePage() {
     </>
   );
 }
-
+ 
 function SocialButton({ href, icon, label }: { href: string; icon: React.ReactNode; label: string }) {
   const isExternal = !href.startsWith("mailto");
   return (
@@ -110,4 +110,4 @@ function SocialButton({ href, icon, label }: { href: string; icon: React.ReactNo
       {icon}{label}
     </Link>
   );
-}
+}  

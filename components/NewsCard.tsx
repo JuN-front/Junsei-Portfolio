@@ -33,7 +33,7 @@ export default function NewsCard({ items }: Props) {
           </span>
 
           {item.isNew && (
-            <span className="text-[10px] text-accent bg-bg-subtle border border-border-subtle rounded px-2 py-0.5 whitespace-nowrap ml-auto">
+            <span className="text-[11px] font-semibold text-white bg-accent rounded px-2.5 py-0.5 whitespace-nowrap ml-auto">
               New
             </span>
           )}

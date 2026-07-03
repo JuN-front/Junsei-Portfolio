@@ -17,9 +17,10 @@ export default function SectionHeading({ label, href }: Props) {
         <Link
           href={href}
           className="
-            text-[11px] text-text-muted
-            border-b border-border-subtle pb-px
-            hover:text-text-secondary hover:border-border
+            text-[12px] text-text-secondary font-medium
+            border border-border-subtle rounded-md
+            px-3 py-1
+            hover:text-text-primary hover:border-border hover:bg-bg-subtle
             transition-colors duration-200
           "
         >
